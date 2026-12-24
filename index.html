@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track AI subscriptions and API costs by month, locally in your browser.">
+<title>AI Cost Tracker</title>
+<link rel="stylesheet" href="style.css">
+<header><nav>
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#06594e"/><path d="M8 23V16M16 23V9M24 23V13" stroke="#a4f5c9" stroke-width="4" stroke-linecap="round"/></svg>AI Cost Tracker</strong>
+<button id="mode"></button>
+</nav></header>
+<main>
+<div class="row heading"><div><small id="context"></small><h1>Spending overview</h1></div>
+<div class="row tools"><div class="period"><button id="prev" aria-label="Previous month">‹</button><span id="month"></span><button id="next" aria-label="Next month">›</button></div>
+<button class="primary" id="add">＋ Add expense</button></div></div>
+<p id="warning" role="alert"></p>
+<section class="grid">
+<article class="summary"><div class="row"><h2>Total spend</h2><button id="budget">Set budget</button></div>
+<div id="total"></div>
+<div class="row"><span id="limit"></span><span id="percent"></span></div><progress max="100" aria-label="Budget used"></progress><div id="remaining"></div></article>
+<article><div class="row"><h2>Daily spend</h2><span id="peak"></span></div>
+<div id="chart"></div><div class="row dates"><span>01</span><span>08</span><span>15</span><span>22</span><span id="end"></span></div>
+</article>
+</section>
+<section class="grid lower">
+<article><h2>By provider</h2><div id="providers"></div></article>
+<article><div class="row"><h2>Expenses <span id="count"></span></h2><button id="csv">↓ Export CSV</button></div>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Provider / service</th><th>Cost</th><th>Edit</th></tr></thead><tbody></tbody></table></div><p id="empty"></p></article>
+</section>
+<footer>Manual entries · USD · Saved in this browser only</footer>
+</main>
+<dialog id="editor" aria-labelledby="title"><form>
+<h2 id="title"></h2>
+<fieldset>
+<label>Provider<input id="provider" required maxlength="50" list="list" pattern=".*\S.*"></label>
+<datalist id="list"><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>Mistral</option><option>OpenRouter</option></datalist>
+<label>Service or model (optional)<input id="service" maxlength="80" placeholder="e.g. API usage"></label>
+<label>Date<input id="date" type="date" required min="1000-01-01" max="9999-12-31"></label>
+</fieldset>
+<label id="amountLabel" for="amount"></label><input id="amount" required type="number" step="0.01" min="0.01" max="99999999.99" placeholder="0.00">
+<div class="row actions"><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div>
+</form></dialog>
+<script src="ledger.js"></script><script src="app.js"></script>
+</html>
